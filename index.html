@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemandScience Design System — v2.8</title>
+  <meta name="description" content="DemandScience unified design system covering colors, typography, layout, components, and tokens for all channels." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    :root {
+      --ds-navy:        #061947;
+      --ds-navy-light:  #0A2A8F;
+      --ds-blue:        #0266F7;
+      --ds-blue-light:  #CDEDFD;
+      --ds-red-orange:  #F40356;
+      --ds-dark-grey:   #1E293B;
+      --ds-medium-grey: #64748B;
+      --ds-light-grey:  #F8F9FB;
+      --ds-white:       #FFFFFF;
+      --ds-gradient:    linear-gradient(135deg, #061947 0%, #0A2A8F 20%, #0A2A8F 75%, #0266F7 100%);
+      --font-sans: 'Poppins', ui-sans-serif, sans-serif;
+      --font-body: 'Inter', ui-sans-serif, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--ds-dark-grey);
+      background: var(--ds-white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ds-white);
+      border-bottom: 1px solid #E5E7EB;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ds-navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-brand .dot {
+      width: 8px; height: 8px;
+      background: var(--ds-blue);
+      border-radius: 50%;
+    }
+    .nav-badge {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ds-medium-grey);
+      background: var(--ds-light-grey);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      background: var(--ds-gradient);
+      padding: 80px 48px 72px;
+      color: white;
+    }
+    .hero-label {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 640px;
+    }
+    .hero p {
+      font-size: 18px;
+      opacity: 0.85;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+    .hero-meta {
+      margin-top: 32px;
+      display: flex;
+      gap: 24px;
+    }
+    .hero-meta span {
+      font-size: 13px;
+      opacity: 0.65;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── LAYOUT ──────────────────────────────────────────── */
+    .page-wrap {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      gap: 48px;
+    }
+
+    /* ── SIDEBAR ─────────────────────────────────────────── */
+    .sidebar {
+      padding-top: 48px;
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      padding-bottom: 48px;
+    }
+    .sidebar-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ds-medium-grey);
+      margin-bottom: 12px;
+    }
+    .sidebar nav {
+      position: static;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      height: auto;
+    }
+    .sidebar nav a {
+      font-size: 14px;
+      color: var(--ds-medium-grey);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: var(--ds-navy);
+      background: var(--ds-light-grey);
+    }
+    .sidebar nav a .material-symbols-rounded {
+      font-size: 16px;
+      opacity: 0.6;
+    }
+
+    /* ── CONTENT ─────────────────────────────────────────── */
+    .content {
+      padding: 48px 0 96px;
+      min-width: 0;
+    }
+
+    section {
+      margin-bottom: 72px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ds-blue);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ds-navy);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ds-light-grey);
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ds-navy);
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    p { margin-bottom: 14px; color: var(--ds-dark-grey); font-size: 15px; }
+
+    /* ── CARDS ───────────────────────────────────────────── */
+    .card {
+      background: var(--ds-white);
+      border-radius: 10px;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.08);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* ── COLOR SWATCHES ──────────────────────────────────── */
+    .swatches { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      min-width: 130px;
+      flex: 1;
+    }
+    .swatch-color { height: 64px; }
+    .swatch-info { padding: 10px 12px; background: white; }
+    .swatch-name { font-size: 13px; font-weight: 600; color: var(--ds-navy); }
+    .swatch-hex  { font-size: 12px; color: var(--ds-medium-grey); font-family: monospace; }
+
+    /* ── TABLES ──────────────────────────────────────────── */
+    .ds-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 14px; border-radius: 10px; overflow: hidden; }
+    .ds-table th { background: var(--ds-navy); color: white; text-align: left; padding: 10px 14px; font-weight: 600; font-family: var(--font-sans); font-size: 13px; }
+    .ds-table td { padding: 10px 14px; border-bottom: 1px solid #E5E7EB; vertical-align: top; }
+    .ds-table tr:nth-child(even) td { background: var(--ds-blue-light); }
+    .ds-table tr:last-child td { border-bottom: none; }
+    code { font-family: ui-monospace, monospace; font-size: 12px; background: var(--ds-light-grey); padding: 2px 6px; border-radius: 4px; color: var(--ds-navy); }
+
+    /* ── TYPE SPECIMENS ──────────────────────────────────── */
+    .type-specimen { background: var(--ds-light-grey); border-radius: 10px; padding: 28px 32px; margin-bottom: 16px; }
+    .specimen-h1 { font-family: var(--font-sans); font-size: 42px; font-weight: 600; color: var(--ds-navy); line-height: 1.15; }
+    .specimen-h2 { font-family: var(--font-sans); font-size: 30px; font-weight: 600; color: var(--ds-navy); }
+    .specimen-h3 { font-family: var(--font-sans); font-size: 22px; font-weight: 600; color: var(--ds-blue); }
+    .specimen-body { font-family: var(--font-body); font-size: 16px; color: var(--ds-dark-grey); line-height: 1.6; margin-top: 8px; }
+    .specimen-caption { font-family: var(--font-body); font-size: 12px; color: var(--ds-medium-grey); margin-top: 4px; }
+
+    /* ── BUTTONS ─────────────────────────────────────────── */
+    .btn-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .ds-btn-primary {
+      background: var(--ds-blue);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      padding: 12px 28px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ds-btn-hero {
+      background: var(--ds-red-orange);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      padding: 12px 28px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ds-btn-secondary {
+      background: transparent;
+      color: var(--ds-blue);
+      border: 2px solid var(--ds-blue);
+      border-radius: 100px;
+      padding: 10px 26px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-label { font-size: 12px; color: var(--ds-medium-grey); text-align: center; margin-top: 4px; }
+
+    /* ── ICONS ───────────────────────────────────────────── */
+    .icon-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .icon-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 16px; background: var(--ds-light-grey); border-radius: 10px;
+      min-width: 80px;
+    }
+    .icon-item .material-symbols-rounded { font-size: 28px; color: var(--ds-navy); }
+    .icon-item span:last-child { font-size: 11px; color: var(--ds-medium-grey); text-align: center; }
+
+    /* ── GRADIENT SWATCH ─────────────────────────────────── */
+    .gradient-swatch {
+      height: 80px;
+      background: var(--ds-gradient);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* ── PRINCIPLES ──────────────────────────────────────── */
+    .principle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .principle-card {
+      background: var(--ds-light-grey);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .principle-card .num {
+      font-family: var(--font-sans);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ds-blue);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .principle-card strong { display: block; color: var(--ds-navy); margin-bottom: 4px; font-size: 14px; }
+    .principle-card p { font-size: 13px; color: var(--ds-medium-grey); margin: 0; }
+
+    /* ── CHECKLIST ───────────────────────────────────────── */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: var(--ds-dark-grey);
+    }
+    .checklist li .material-symbols-rounded { font-size: 18px; color: var(--ds-blue); flex-shrink: 0; margin-top: 1px; }
+
+    /* ── CALLOUT ─────────────────────────────────────────── */
+    .callout {
+      background: var(--ds-blue-light);
+      border-left: 3px solid var(--ds-blue);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--ds-navy);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--ds-navy);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 28px 48px;
+      font-size: 13px;
+    }
+    footer strong { color: white; }
+
+    @media (max-width: 800px) {
+      .page-wrap { grid-template-columns: 1fr; padding: 0 24px; }
+      .sidebar { display: none; }
+      .hero { padding: 56px 24px 48px; }
+      nav { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="dot"></div>
+    DemandScience Design System
+  </div>
+  <span class="nav-badge">v2.8 · 2026-03-28</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Source of Truth</div>
+  <h1>DemandScience<br>Design System</h1>
+  <p>Colors, typography, layout, components, and tokens for every channel — slides, docs, web, infographics, and internal assets.</p>
+  <div class="hero-meta">
+    <span><span class="material-symbols-rounded" aria-hidden="true">calendar_today</span> Updated March 28, 2026</span>
+    <span><span class="material-symbols-rounded" aria-hidden="true">source</span> From 25-DS-BrandGuide-General.pdf</span>
+    <span><span class="material-symbols-rounded" aria-hidden="true">verified</span> v2.8</span>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Sections</div>
+    <nav aria-label="Page sections">
+      <a href="#principles"><span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>Principles</a>
+      <a href="#colors"><span class="material-symbols-rounded" aria-hidden="true">palette</span>Color System</a>
+      <a href="#typography"><span class="material-symbols-rounded" aria-hidden="true">text_fields</span>Typography</a>
+      <a href="#layout"><span class="material-symbols-rounded" aria-hidden="true">grid_view</span>Layout & Space</a>
+      <a href="#components"><span class="material-symbols-rounded" aria-hidden="true">widgets</span>Components</a>
+      <a href="#icons"><span class="material-symbols-rounded" aria-hidden="true">interests</span>Icons</a>
+      <a href="#imagery"><span class="material-symbols-rounded" aria-hidden="true">image</span>Imagery</a>
+      <a href="#motion"><span class="material-symbols-rounded" aria-hidden="true">animation</span>Motion</a>
+      <a href="#accessibility"><span class="material-symbols-rounded" aria-hidden="true">accessibility</span>Accessibility</a>
+      <a href="#channels"><span class="material-symbols-rounded" aria-hidden="true">tune</span>Channels</a>
+      <a href="#checklist"><span class="material-symbols-rounded" aria-hidden="true">checklist</span>Pre-Flight</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content" id="main">
+
+    <!-- 1. PRINCIPLES -->
+    <section id="principles">
+      <div class="section-label">Section 1</div>
+      <h2>Brand Story &amp; Principles</h2>
+      <p><strong>Mission:</strong> Empower B2B Marketers to take back control of their growth.</p>
+      <p><strong>Vision:</strong> A world where B2B marketing's complexity has been replaced with transparency and empowerment.</p>
+      <h3>What the Brand Should Feel Like</h3>
+      <div class="principle-grid">
+        <div class="principle-card"><div class="num">01</div><strong>Clarity First</strong><p>If a design choice reduces legibility or comprehension, it's wrong.</p></div>
+        <div class="principle-card"><div class="num">02</div><strong>White as the Stage</strong><p>Default to white backgrounds; let typography and data do the work.</p></div>
+        <div class="principle-card"><div class="num">03</div><strong>One Focal Point</strong><p>Every slide/screen/page has one obvious hero message or visual.</p></div>
+        <div class="principle-card"><div class="num">04</div><strong>Color as a Highlighter</strong><p>Cool greys for structure, brand colors for accents and CTAs only.</p></div>
+        <div class="principle-card"><div class="num">05</div><strong>Consistency Across Channels</strong><p>Same components and rules for docs, slides, web, infographics — internal and external.</p></div>
+        <div class="principle-card"><div class="num">06</div><strong>Accessible by Default</strong><p>WCAG 2.1 AA is the baseline for all digital work.</p></div>
+      </div>
+    </section>
+
+    <!-- 2. COLORS -->
+    <section id="colors">
+      <div class="section-label">Section 2</div>
+      <h2>Color System</h2>
+      <div class="callout">All values sourced directly from <strong>25-DS-BrandGuide-General.pdf</strong>. No off-palette colors — ever.</div>
+
+      <h3>Primary</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#061947"></div>
+          <div class="swatch-info"><div class="swatch-name">Navy</div><div class="swatch-hex">#061947 · --ds-navy</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0266F7"></div>
+          <div class="swatch-info"><div class="swatch-name">Electric Blue</div><div class="swatch-hex">#0266F7 · --ds-blue</div></div>
+        </div>
+      </div>
+
+      <h3>Extended</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#CDEDFD"></div>
+          <div class="swatch-info"><div class="swatch-name">Baby Blue</div><div class="swatch-hex">#CDEDFD · --ds-blue-light</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0A2A8F"></div>
+          <div class="swatch-info"><div class="swatch-name">Navy Light</div><div class="swatch-hex">#0A2A8F · --ds-navy-light</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F40356"></div>
+          <div class="swatch-info"><div class="swatch-name">Red Orange</div><div class="swatch-hex">#F40356 · --ds-red-orange</div></div>
+        </div>
+      </div>
+
+      <h3>Neutrals</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1E293B"></div>
+          <div class="swatch-info"><div class="swatch-name">Dark Grey</div><div class="swatch-hex">#1E293B · --ds-dark-grey</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#64748B"></div>
+          <div class="swatch-info"><div class="swatch-name">Medium Grey</div><div class="swatch-hex">#64748B · --ds-medium-grey</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F8F9FB; border: 1px solid #E5E7EB"></div>
+          <div class="swatch-info"><div class="swatch-name">Light Grey</div><div class="swatch-hex">#F8F9FB · --ds-light-grey</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FFFFFF; border: 1px solid #E5E7EB"></div>
+          <div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#FFFFFF · --ds-white</div></div>
+        </div>
+      </div>
+
+      <h3>Gradient</h3>
+      <div class="gradient-swatch"></div>
+      <p style="font-size:13px;color:var(--ds-medium-grey)"><code>linear-gradient(135deg, #061947 0%, #0A2A8F 20%, #0A2A8F 75%, #0266F7 100%)</code></p>
+      <div class="callout" style="margin-top:12px">Use <strong>only</strong> in hero areas, title slides, section dividers, and closing slides. Never as a default background or on data cards.</div>
+    </section>
+
+    <!-- 3. TYPOGRAPHY -->
+    <section id="typography">
+      <div class="section-label">Section 3</div>
+      <h2>Typography &amp; Hierarchy</h2>
+      <div class="callout"><strong>Two families only:</strong> Poppins (headings/CTAs) · Inter (body/UI). Never mix in other families.</div>
+
+      <div class="type-specimen">
+        <div class="specimen-h1">Poppins SemiBold — H1 Display</div>
+        <div class="specimen-h2">Poppins SemiBold — H2 Heading</div>
+        <div class="specimen-h3">Poppins SemiBold — H3 Subheading</div>
+        <div class="specimen-body">Inter Regular — Body copy. Clarity over spectacle. Data-driven but human, with generous whitespace and a modern minimal feel.</div>
+        <div class="specimen-caption">Inter Regular 12px — Caption / label text</div>
+      </div>
+
+      <h3>Marketing Scale</h3>
+      <table class="ds-table">
+        <thead><tr><th>Level</th><th>Size / Line-height</th><th>Family</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>H1</td><td>50px / 60px</td><td>Poppins</td><td>600</td></tr>
+          <tr><td>H2</td><td>38px / 45px</td><td>Poppins</td><td>600</td></tr>
+          <tr><td>H3</td><td>30px / 36px</td><td>Poppins</td><td>600</td></tr>
+          <tr><td>H4</td><td>24px / 30px</td><td>Poppins</td><td>600</td></tr>
+          <tr><td>H5</td><td>18px / 24px</td><td>Poppins</td><td>600</td></tr>
+          <tr><td>Body</td><td>18px / 28px</td><td>Inter</td><td>400</td></tr>
+          <tr><td>Body small</td><td>16px / 24px</td><td>Inter</td><td>400</td></tr>
+          <tr><td>Caption</td><td>12px / 16px</td><td>Inter</td><td>400</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Slides Scale</h3>
+      <table class="ds-table">
+        <thead><tr><th>Level</th><th>Size</th><th>Color</th></tr></thead>
+        <tbody>
+          <tr><td>H1 / Title</td><td>Poppins SemiBold 32pt</td><td>Navy #061947</td></tr>
+          <tr><td>H2 / Heading</td><td>Poppins SemiBold 24pt</td><td>Navy #061947</td></tr>
+          <tr><td>H3 / Subhead</td><td>Poppins SemiBold 18pt</td><td>Electric Blue #0266F7</td></tr>
+          <tr><td>Body</td><td>Inter Regular 12–14pt</td><td>Dark Grey #1E293B</td></tr>
+          <tr><td>Caption</td><td>Inter Regular 9pt</td><td>Medium Grey #64748B</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. LAYOUT -->
+    <section id="layout">
+      <div class="section-label">Section 4</div>
+      <h2>Layout, Space &amp; Composition</h2>
+      <div class="callout">Use <strong>more whitespace than feels safe.</strong> If everything feels tight, you haven't pushed far enough.</div>
+
+      <h3>Common Layout Patterns</h3>
+      <table class="ds-table">
+        <thead><tr><th>Pattern</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Two-column hero</td><td>Left: headline + copy + CTA. Right: key image or product UI.</td></tr>
+          <tr><td>Card grid</td><td>2×2 or 3×2 cards on white; cool grey/white backgrounds with subtle shadow.</td></tr>
+          <tr><td>Stat strip</td><td>Row of 3–4 stats; large number + 1–2 line label; plenty of space between.</td></tr>
+          <tr><td>Section band</td><td>Full-width gradient or navy band between sections; short headline + subhead.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Cards &amp; Panels</h3>
+      <div class="card">
+        <p style="margin:0;font-size:14px;">This is a <code>.ds-card</code> — 10px radius · white background · <code>0 2px 40px rgba(0,0,0,0.10)</code> shadow · 24px padding.</p>
+      </div>
+    </section>
+
+    <!-- 5. COMPONENTS -->
+    <section id="components">
+      <div class="section-label">Section 5</div>
+      <h2>Components</h2>
+
+      <h3>Buttons</h3>
+      <div class="btn-row">
+        <div>
+          <button class="ds-btn-primary">Get Started</button>
+          <div class="btn-label">Standard CTA<br>Electric Blue #0266F7</div>
+        </div>
+        <div>
+          <button class="ds-btn-secondary">Learn More</button>
+          <div class="btn-label">Secondary<br>Outlined Blue</div>
+        </div>
+        <div>
+          <button class="ds-btn-hero">Request Demo</button>
+          <div class="btn-label">Hero / Major Nav CTA<br>Red Orange #F40356</div>
+        </div>
+      </div>
+
+      <h3>Tables</h3>
+      <table class="ds-table">
+        <thead><tr><th>Area</th><th>Style</th></tr></thead>
+        <tbody>
+          <tr><td>Header row</td><td>Navy #061947 background, white bold text</td></tr>
+          <tr><td>Body rows</td><td>Alternate white / Baby Blue #CDEDFD</td></tr>
+          <tr><td>Totals row</td><td>Navy #061947 background, white bold text</td></tr>
+          <tr><td>Borders</td><td>Light grey #E5E7EB, minimal lines</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Charts — Color Order</h3>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:4px;background:#061947"></div><span style="font-size:13px">1. Navy #061947</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:4px;background:#0266F7"></div><span style="font-size:13px">2. Electric Blue #0266F7</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:4px;background:#64748B"></div><span style="font-size:13px">3. Medium Grey #64748B</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:20px;height:20px;border-radius:4px;background:#1E293B"></div><span style="font-size:13px">4. Dark Grey #1E293B</span></div>
+      </div>
+    </section>
+
+    <!-- 6. ICONS -->
+    <section id="icons">
+      <div class="section-label">Section 6</div>
+      <h2>Icons</h2>
+      <div class="callout"><strong>Google Material Symbols Rounded only.</strong> No Font Awesome, Heroicons, Feather, or any other library. Ever.</div>
+
+      <h3>Examples</h3>
+      <div class="icon-grid">
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span><span>arrow_forward</span></div>
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><span>check_circle</span></div>
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">insights</span><span>insights</span></div>
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">people</span><span>people</span></div>
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span><span>rocket_launch</span></div>
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">verified</span><span>verified</span></div>
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">tune</span><span>tune</span></div>
+        <div class="icon-item"><span class="material-symbols-rounded" aria-hidden="true">bar_chart</span><span>bar_chart</span></div>
+      </div>
+
+      <table class="ds-table">
+        <thead><tr><th>Property</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Style</td><td>Rounded <strong>only</strong> — never Outlined, Sharp, or Two-tone</td></tr>
+          <tr><td>Color</td><td>Navy #061947 or Electric Blue #0266F7</td></tr>
+          <tr><td>Size</td><td>20, 24, 32, or 48px — match surrounding text</td></tr>
+          <tr><td>Fill</td><td>FILL=0 default · FILL=1 for active/selected only</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. IMAGERY -->
+    <section id="imagery">
+      <div class="section-label">Section 7</div>
+      <h2>Imagery &amp; Illustrations</h2>
+      <div class="callout">We intentionally avoid stock photography. Visuals should be <strong>concept-driven and unique</strong> — metaphor, symbolic imagery, allusion, or suggestive imagery.</div>
+
+      <table class="ds-table">
+        <thead><tr><th>Approach</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Metaphor</td><td>Images that stand in for an idea symbolically rather than literally.</td></tr>
+          <tr><td>Symbolic Imagery</td><td>Concepts encoded through symbols instead of being shown directly.</td></tr>
+          <tr><td>Allusion</td><td>Suggesting an idea by referencing something related, not stating it outright.</td></tr>
+          <tr><td>Suggestive Imagery</td><td>Hinting at meaning subtly, without showing it head-on.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Technical Rules</h3>
+      <ul class="checklist">
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>All photos in rounded rectangles — 10px radius, same as cards</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>1–3 images per screen/slide — no collage overload</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>No filters or effects on images</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>No subjects looking directly at the camera</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>On white backgrounds: add Baby Blue #CDEDFD shape behind characters</li>
+      </ul>
+    </section>
+
+    <!-- 8. MOTION -->
+    <section id="motion">
+      <div class="section-label">Section 8</div>
+      <h2>Motion</h2>
+
+      <h3>Core Principles</h3>
+      <ul class="checklist">
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><strong>Motion has meaning</strong> — if it can be removed without confusing the user, remove it</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><strong>Motion is responsive</strong> — feedback starts within 100ms of the trigger</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><strong>Motion is natural</strong> — elements decelerate on arrival, accelerate on exit</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><strong>Motion is focused</strong> — one thing moves at a time</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><strong>Motion respects users</strong> — prefers-reduced-motion is always honoured</li>
+      </ul>
+
+      <h3>Duration Scale</h3>
+      <table class="ds-table">
+        <thead><tr><th>Category</th><th>Range</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Short</td><td>50–200ms</td><td>Hover states, icon changes, focus rings</td></tr>
+          <tr><td>Medium</td><td>250–400ms</td><td>Dropdowns, badges, card hovers</td></tr>
+          <tr><td>Long</td><td>450–600ms</td><td>Modals, panels, section reveals</td></tr>
+          <tr><td>Extra Long</td><td>700–1000ms</td><td>Hero entrances, page transitions</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 9. ACCESSIBILITY -->
+    <section id="accessibility">
+      <div class="section-label">Section 9</div>
+      <h2>Accessibility &amp; Performance</h2>
+
+      <ul class="checklist">
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>WCAG 2.1 AA — 4.5:1 for body text, 3:1 for large text</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Left-aligned copy for better readability</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Semantic elements: real headings, buttons, links, labels</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Visible focus states — never remove outlines without a strong alternative</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Don't rely on color alone to indicate state or meaning</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>SVG for logos, icons, simple illustrations</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>WebP/AVIF for photos with responsive sizes and lazy loading</li>
+      </ul>
+    </section>
+
+    <!-- 10. CHANNELS -->
+    <section id="channels">
+      <div class="section-label">Section 10</div>
+      <h2>Channel-Specific Notes</h2>
+
+      <h3>Decks (PPTX / Google Slides)</h3>
+      <ul class="checklist">
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>All slide backgrounds are white #FFFFFF — every slide, no exceptions</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>All text is left-aligned — no centered text anywhere</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Gradient and navy used only in contained footer bars — never as a slide background</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Every slide has a navy footer bar with "Confidential", DS logo, and page number</li>
+      </ul>
+
+      <h3>Web &amp; Landing Pages</h3>
+      <ul class="checklist">
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>White page background; gradient only in reserved hero/section bands</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Hero: left-aligned H1 + body + buttons; supporting visual on the right</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Navigation has Electric Blue pill CTA (standard) or Red Orange (major nav CTA)</li>
+      </ul>
+
+      <h3>Docs &amp; PDFs</h3>
+      <ul class="checklist">
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>1" margins, primarily white pages</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Left-aligned text — no justified paragraphs</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Cool grey card backgrounds for callouts and sidebars</li>
+      </ul>
+    </section>
+
+    <!-- 11. CHECKLIST -->
+    <section id="checklist">
+      <div class="section-label">Section 11</div>
+      <h2>Pre-Flight Checklist</h2>
+      <div class="callout">Run this before shipping any asset — slide, doc, web page, infographic, or internal file.</div>
+
+      <ul class="checklist">
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>White is the primary background; gradients/dark used intentionally</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Body copy and most headings are left-aligned</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Colors only from the approved palette; cool greys for cards and structure</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Poppins for headings, Inter for body; sizes follow shared scales</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Red Orange #F40356 for hero/major nav CTAs · Electric Blue #0266F7 for all other CTAs</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>All icons are Google Material Symbols Rounded — no other icon libraries</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Cards and images have consistent 10px rounded corners and generous spacing</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Charts/tables use shared styles and color order</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Copy is plain-language, outcome-focused, and partner-first</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Accessible contrast and sensible motion (if digital)</li>
+        <li><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Overall feel: clean, white, spacious — color as accent only</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <strong>DemandScience Design System</strong> · v2.8 · Updated March 28, 2026 · Confidential — Internal Use
+</footer>
+
+</body>
+</html>
